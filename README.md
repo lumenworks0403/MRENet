@@ -119,7 +119,7 @@ During training, each ordinary output uses its own Hungarian assignment to super
 | RSRefSeg | Specialist (SAM + CLIP) | 41.16 | 47.71 | Cited from RIS-LAD [1] † |
 | CADFormer | Specialist (Swin-B + BERT) | 39.32 | 46.47 | Cited from RIS-LAD [1] † |
 | SAARN | Specialist (Swin-B + BERT) | 41.67 | 49.60 | Cited from RIS-LAD [1] † |
-| **Baseline (Ours)** | Specialist (GroundingDINO Swin-T) | 42.68 | 48.37 | Project baseline (`configs/b0_rislad.py`) |
+| **Baseline (Ours)** | Specialist (GroundingDINO Swin-T) | 42.68 | 48.37 | Project baseline (`configs/baseline_rislad.py`) |
 | **MRENet (Ours)** | Specialist (GroundingDINO Swin-T) | **48.85** | **52.41** | Proposed method (`configs/mrenet_rislad.py`) |
 | ReSaP-8B | 8B MLLM + GRPO | 45.62 | 53.44 | Cited from Lv et al. (J-STARS 2026) ‡ |
 | DeCo-L | BEiT-3 Large (Multi-task) | 50.20 | 54.80 | Cited from Lu et al. (arXiv 2026) ‡ |
@@ -141,7 +141,7 @@ During training, each ordinary output uses its own Hungarian assignment to super
 <details>
 <summary><b>Module and denoising ablations</b></summary>
 
-RIS-LAD test results from Table 4 of the manuscript (`Baseline` = `configs/b0_rislad.py`):
+RIS-LAD test results from Table 4 of the manuscript (`Baseline` = `configs/baseline_rislad.py`):
 
 | Configuration | MCPE | SPED | RCA | Denoising | mIoU ↑ | oIoU ↑ |
 | :--- | :---: | :---: | :---: | :--- | ---: | ---: |
@@ -263,7 +263,8 @@ Checkpoints and logs are written to `work_dirs/mrenet_rislad/`.
 | [mrenet_rislad.py](configs/mrenet_rislad.py) | Full source-domain model | `tools/train.py` |
 | [mrenet_refsegrs.py](configs/mrenet_refsegrs.py) | Few-shot transfer to RefSegRS | `tools/finetune.py` |
 | [mrenet_rrsisd.py](configs/mrenet_rrsisd.py) | Few-shot transfer to RRSIS-D | `tools/finetune.py` |
-| [b0_rislad.py](configs/b0_rislad.py) | Sequential-decoder FPN baseline | `tools/train.py` |
+| [baseline_rislad.py](configs/baseline_rislad.py) | Sequential-decoder FPN baseline (50-epoch schedule) | `tools/train.py` |
+| [baseline_refsegrs.py](configs/baseline_refsegrs.py) · [baseline_rrsisd.py](configs/baseline_rrsisd.py) | Baseline few-shot transfer configurations | `tools/finetune.py` |
 
 ```bash
 # Disable RCA: independently select each set by its maximum eligible-token probability
@@ -301,7 +302,7 @@ Measure parameter count, FLOPs (`1 MAC = 1 op`), and CUDA-synchronized inference
 
 ```bash
 python tools/profile_efficiency.py --config configs/mrenet_rislad.py --name MRENet --out-json work_dirs/profile_mrenet.json
-python tools/profile_efficiency.py --config configs/b0_rislad.py --name Baseline --out-json work_dirs/profile_baseline.json
+python tools/profile_efficiency.py --config configs/baseline_rislad.py --name Baseline --out-json work_dirs/profile_baseline.json
 ```
 
 ### 5. Single-Image Prediction

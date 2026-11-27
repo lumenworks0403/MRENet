@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# 服务器端 B0 验收 (在 B0 目录下, conda activate rrs_b0 后执行):
+# Server-side baseline smoke verification:
 #   bash scripts/verify_server.sh
-# 产出 work_dirs/verify_summary.txt, 把这个文件内容发回即可。
+# Writes diagnostic summary to work_dirs/verify_summary.txt.
 set -u
 PROJECT_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$PROJECT_ROOT"

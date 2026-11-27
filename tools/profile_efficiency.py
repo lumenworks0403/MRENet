@@ -68,7 +68,7 @@ def build_project_runner(
     caption: str,
 ) -> Tuple[nn.Module, Callable[[], Any]]:
     from rrs.config import load_cfg
-    from rrs.evaluate import postprocess_b0, postprocess_hed
+    from rrs.evaluate import postprocess_for_model
     from rrs.model import build_model
     from rrs.model_mode import resolve_model_mode
 
@@ -79,6 +79,7 @@ def build_project_runner(
         cfg.get("gdino_ckpt"),
         cfg["bert_path"],
         str(device),
+        use_checkpoint=False,
         use_hed=cfg["use_hed"],
         use_dn=False,
         dn_cfg=None,
@@ -99,14 +100,13 @@ def build_project_runner(
 
     def _run():
         out = model([img], [caption])
-        if cfg["use_hed"]:
-            return postprocess_hed(
-                out,
-                targets,
-                mask_thresh=cfg["postprocess"].get("mask_thresh", 0.5),
-                mask_mode=cfg.get("hed_mask_mode", "avg"),
-            )
-        return postprocess_b0(out, targets, pp=cfg["postprocess"])
+        return postprocess_for_model(
+            model,
+            out,
+            targets,
+            pp=cfg.get("postprocess"),
+            hed_mask_mode=cfg.get("hed_mask_mode", "avg"),
+        )
 
     return model, _run
 

@@ -1,4 +1,3 @@
-# 第三方组件
+# Third-Party Components
 
-本目录保留 GroundingDINO 的实现及许可证。图文编码、deformable attention 和预训练解码层使用该组件。
-MCPE 的二维选择性扫描使用 `rrs/selective_scan.py` 中的 PyTorch 实现。
+This directory vendors [GroundingDINO](https://github.com/IDEA-Research/GroundingDINO) together with its original Apache-2.0 license notice (`third_party/GroundingDINO/LICENSE` and `third_party/licenses/Open-GroundingDino.LICENSE`). Visual/text encoding, cross-modal fusion, multiscale deformable attention, and pretrained decoder layers build upon GroundingDINO. Two-dimensional selective scanning (`SS2D`) in MCPE is implemented directly in PyTorch under `rrs/selective_scan.py`.

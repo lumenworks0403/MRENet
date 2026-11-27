@@ -9,12 +9,12 @@ if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--existing-env" ) ]]; then
     exit 2
 fi
 if [[ "${1:-}" != "--existing-env" ]]; then
-    RRS_ENV_NAME=${RRS_ENV_NAME:-rrs_b0}
-    TORCH_CUDA=${TORCH_CUDA:-cu121}
-    conda create -y -n "$RRS_ENV_NAME" python=3.10
+    RRS_ENV_NAME=${RRS_ENV_NAME:-mrenet}
+    TORCH_CUDA=${TORCH_CUDA:-cu128}
+    conda create -y -n "$RRS_ENV_NAME" python=3.12
     eval "$(conda shell.bash hook)"
     conda activate "$RRS_ENV_NAME"
-    python -m pip install torch==2.4.1 torchvision==0.19.1 \
+    python -m pip install torch==2.8.0 torchvision==0.23.0 \
         --index-url "https://download.pytorch.org/whl/$TORCH_CUDA"
 fi
 
@@ -22,4 +22,4 @@ python -c "import torch; print('PyTorch:', torch.__version__, 'CUDA:', torch.ver
 python -m pip install -r requirements.txt
 bash scripts/build_groundingdino.sh
 bash scripts/download_weights.sh
-echo "基础环境安装完成。MCPE 使用 PyTorch 扫描，无需额外编译扫描扩展。"
+echo "Environment setup completed. MCPE uses native PyTorch selective scanning."

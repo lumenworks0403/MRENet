@@ -227,8 +227,8 @@ def evaluate_from_checkpoint(
     import torch
     from rrs.config import load_cfg
     from rrs.data import RefSegDataset, collate_fn, load_samples
-    from rrs.evaluate import postprocess_b0, postprocess_hed
-    from rrs.model import build_model
+    from rrs.evaluate import postprocess_for_model
+    from rrs.model import build_model, load_model_state
     from rrs.model_mode import resolve_model_mode
 
     cfg = load_cfg(config_path, ["gdino_ckpt=None"])
@@ -241,6 +241,7 @@ def evaluate_from_checkpoint(
         None,
         cfg["bert_path"],
         device,
+        use_checkpoint=False,
         use_hed=cfg["use_hed"],
         use_dn=cfg["use_dn"],
         dn_cfg=cfg.get("dn"),
@@ -248,7 +249,7 @@ def evaluate_from_checkpoint(
         mm_cfg=cfg.get("mm"),
         use_ref_score=cfg["use_ref_score"],
     )
-    model.load_state_dict(ck["model"], strict=True)
+    load_model_state(model, ck["model"])
     model.eval()
 
     test_jsonl = rislad_root / "b0" / "test.jsonl"
@@ -271,15 +272,13 @@ def evaluate_from_checkpoint(
             imgs_dev = [im.to(device) for im in imgs]
             captions = [t["caption"] for t in targets]
             out = model(imgs_dev, captions)
-            if cfg["use_hed"]:
-                preds = postprocess_hed(
-                    out,
-                    targets,
-                    mask_thresh=cfg["postprocess"].get("mask_thresh", 0.5),
-                    mask_mode=cfg.get("hed_mask_mode", "avg"),
-                )
-            else:
-                preds = postprocess_b0(out, targets, pp=cfg["postprocess"])
+            preds = postprocess_for_model(
+                model,
+                out,
+                targets,
+                pp=cfg.get("postprocess"),
+                hed_mask_mode=cfg.get("hed_mask_mode", "avg"),
+            )
 
             for pred, tgt in zip(preds, targets):
                 sid = str(tgt["id"])
