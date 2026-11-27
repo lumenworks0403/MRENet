@@ -46,14 +46,18 @@ def _sha256(path: Path) -> str:
 def _decode_mask(seg: Any, height: int, width: int) -> np.ndarray:
     from pycocotools import mask as mask_utils
 
-    if isinstance(seg, list):
+    if isinstance(seg, list) and seg and isinstance(seg[0], dict):
+        mask = mask_utils.decode(seg)
+    elif isinstance(seg, list):
         rles = mask_utils.frPyObjects(seg, height, width)
-        rle = mask_utils.merge(rles)
+        mask = mask_utils.decode(mask_utils.merge(rles))
     elif isinstance(seg, dict) and isinstance(seg.get("counts"), list):
-        rle = mask_utils.frPyObjects(seg, height, width)
+        mask = mask_utils.decode(mask_utils.frPyObjects(seg, height, width))
     else:
-        rle = seg
-    return mask_utils.decode(rle).astype(bool)
+        mask = mask_utils.decode(seg)
+    if mask.ndim == 3:
+        mask = mask.any(axis=2)
+    return mask.astype(bool)
 
 
 def build_rislad_test_subsets(rislad_root: Path) -> Dict[str, Any]:
@@ -74,7 +78,8 @@ def build_rislad_test_subsets(rislad_root: Path) -> Dict[str, Any]:
     cat_counts: Dict[Tuple[Any, Any], int] = Counter()
     for an in instances["annotations"]:
         if an.get("iscrowd", 0) == 0:
-            cat_counts[(an["image_id"], an["category_id"])] += 1
+            cid = an.get("category_id", an.get("categories_id"))
+            cat_counts[(an["image_id"], cid)] += 1
 
     small_ids: List[int] = []
     larger_ids: List[int] = []
@@ -88,10 +93,11 @@ def build_rislad_test_subsets(rislad_root: Path) -> Dict[str, Any]:
         ann_id = int(ref["ann_id"])
         im = img_by_id[ref["image_id"]]
         ann = ann_by_id[ann_id]
+        cat_id = ann.get("category_id", ann.get("categories_id", ref.get("category_id")))
         h, w = int(im["height"]), int(im["width"])
         gt = _decode_mask(ann["segmentation"], h, w)
         area_ratio = float(gt.sum()) / float(h * w)
-        same_cat_n = int(cat_counts[(ref["image_id"], ann["category_id"])])
+        same_cat_n = int(cat_counts[(ref["image_id"], cat_id)])
 
         if area_ratio < 0.005:
             small_ids.append(ref_id)
@@ -100,14 +106,15 @@ def build_rislad_test_subsets(rislad_root: Path) -> Dict[str, Any]:
         if same_cat_n >= 2:
             distractor_ids.append(ref_id)
 
+        sent_id = ref["sentences"][0].get("sent_id", ref_id)
         records.append(
             {
                 "ref_id": ref_id,
                 "ann_id": ann_id,
-                "sample_id": f"{ref_id}_{ann_id}",
+                "sample_id": f"{ref_id}_{sent_id}",
                 "image_id": ref["image_id"],
                 "file_name": im["file_name"],
-                "category_id": ann["category_id"],
+                "category_id": cat_id,
                 "height": h,
                 "width": w,
                 "area_ratio": round(area_ratio, 8),
