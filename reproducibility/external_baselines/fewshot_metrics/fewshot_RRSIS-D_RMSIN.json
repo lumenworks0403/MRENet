@@ -1,0 +1,63 @@
+{
+  "method": "RMSIN",
+  "dataset": "RRSIS-D",
+  "budget_train": 100,
+  "budget_val": 20,
+  "valid_test_count": 3477,
+  "split_sha256_by_seed": {
+    "0": "19647d97e9c24573",
+    "1": "5f2d0381d30c8647",
+    "2": "44000b78ce381577"
+  },
+  "mIoU_mean": 24.63,
+  "mIoU_std": 2.26,
+  "oIoU_mean": 34.13,
+  "oIoU_std": 3.04,
+  "runs": [
+    {
+      "seed": 0,
+      "best_update": 300,
+      "init_val_mIoU": 7.72,
+      "best_val_mIoU": 24.31,
+      "test": {
+        "count": 3477,
+        "mIoU": 24.45,
+        "oIoU": 37.24,
+        "Prec@0.5": 21.48,
+        "Prec@0.7": 8.48,
+        "Prec@0.9": 0.6
+      },
+      "elapsed_sec": 462.3
+    },
+    {
+      "seed": 1,
+      "best_update": 100,
+      "init_val_mIoU": 9.25,
+      "best_val_mIoU": 30.3,
+      "test": {
+        "count": 3477,
+        "mIoU": 21.95,
+        "oIoU": 30.01,
+        "Prec@0.5": 16.19,
+        "Prec@0.7": 4.89,
+        "Prec@0.9": 0.06
+      },
+      "elapsed_sec": 433.6
+    },
+    {
+      "seed": 2,
+      "best_update": 450,
+      "init_val_mIoU": 5.75,
+      "best_val_mIoU": 23.39,
+      "test": {
+        "count": 3477,
+        "mIoU": 27.48,
+        "oIoU": 35.15,
+        "Prec@0.5": 24.48,
+        "Prec@0.7": 9.81,
+        "Prec@0.9": 0.6
+      },
+      "elapsed_sec": 527.7
+    }
+  ]
+}

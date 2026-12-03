@@ -1,0 +1,63 @@
+{
+  "method": "FIANet",
+  "dataset": "RRSIS-D",
+  "budget_train": 100,
+  "budget_val": 20,
+  "valid_test_count": 3477,
+  "split_sha256_by_seed": {
+    "0": "19647d97e9c24573",
+    "1": "5f2d0381d30c8647",
+    "2": "44000b78ce381577"
+  },
+  "mIoU_mean": 19.9,
+  "mIoU_std": 1.81,
+  "oIoU_mean": 30.31,
+  "oIoU_std": 2.44,
+  "runs": [
+    {
+      "seed": 0,
+      "best_update": 850,
+      "init_val_mIoU": 1.47,
+      "best_val_mIoU": 15.46,
+      "test": {
+        "count": 3477,
+        "mIoU": 19.56,
+        "oIoU": 31.03,
+        "Prec@0.5": 15.27,
+        "Prec@0.7": 6.76,
+        "Prec@0.9": 0.43
+      },
+      "elapsed_sec": 473.3
+    },
+    {
+      "seed": 1,
+      "best_update": 200,
+      "init_val_mIoU": 2.4,
+      "best_val_mIoU": 27.66,
+      "test": {
+        "count": 3477,
+        "mIoU": 17.88,
+        "oIoU": 27.03,
+        "Prec@0.5": 11.56,
+        "Prec@0.7": 3.88,
+        "Prec@0.9": 0.12
+      },
+      "elapsed_sec": 347.3
+    },
+    {
+      "seed": 2,
+      "best_update": 450,
+      "init_val_mIoU": 3.99,
+      "best_val_mIoU": 24.8,
+      "test": {
+        "count": 3477,
+        "mIoU": 22.27,
+        "oIoU": 32.87,
+        "Prec@0.5": 17.05,
+        "Prec@0.7": 5.64,
+        "Prec@0.9": 0.52
+      },
+      "elapsed_sec": 398.0
+    }
+  ]
+}

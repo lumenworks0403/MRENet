@@ -125,7 +125,7 @@ During training, each ordinary output uses its own Hungarian assignment to super
 | DeCo-L | BEiT-3 Large (Multi-task) | 50.20 | 54.80 | Cited from Lu et al. (arXiv 2026) ‡ |
 | DRA-SAM | SAM3-I (Two-pass active crop) | 52.34 | 53.45 | Cited from Dang et al. (arXiv 2026) ‡ |
 
-<sub>† Directly cited from Table II of the RIS-LAD benchmark paper (Ye et al., AAAI 2026). ‡ Cited from the respective original publications on the official RIS-LAD test split. This repository provides the implementation of **MRENet** and **Baseline**, along with unified subset-evaluation and hardware-profiling utilities (`tools/evaluate_subsets.py`, `tools/profile_efficiency.py`). External open-source baselines re-evaluated for subset, efficiency, and transfer analyses use their respective official repositories as documented in the manuscript.</sub>
+<sub>† Directly cited from Table II of the RIS-LAD benchmark paper (Ye et al., AAAI 2026). ‡ Cited from the respective original publications on the official RIS-LAD test split. This repository provides the implementation of **MRENet** and **Baseline**, unified subset-evaluation and hardware-profiling utilities (`tools/evaluate_subsets.py`, `tools/profile_efficiency.py`), and deterministic RIS-LAD subset manifests plus verification logs for the four locally re-trained open-source external competitors ([reproducibility/](reproducibility/README.md)). Model weights and internal cross-domain fine-tuning records are available from the corresponding author upon reasonable request.</sub>
 
 <details>
 <summary><b>Precision at different IoU thresholds (MRENet)</b></summary>
@@ -337,6 +337,7 @@ python tools/finetune.py --config configs/mrenet_rrsisd.py --source-ckpt work_di
 | Few-shot sampling and progressive adaptation | [adaptation.py](rrs/adaptation.py) · [prepare_fewshot.py](tools/prepare_fewshot.py) · [finetune.py](tools/finetune.py) |
 | Scale & distractor subset evaluator (Figs. 9 & 11) | [evaluate_subsets.py](tools/evaluate_subsets.py) |
 | Synchronized complexity & latency profiler (Tables 3 & 6) | [profile_efficiency.py](tools/profile_efficiency.py) |
+| External baseline verification logs & RIS-LAD subset manifests | [reproducibility/README.md](reproducibility/README.md) |
 | Architecture & equation mapping | [ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Dataset conversion & validity filtering | [DATA_PREPARATION.md](docs/DATA_PREPARATION.md) |
 

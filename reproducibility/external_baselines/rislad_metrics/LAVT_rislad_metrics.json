@@ -1,0 +1,97 @@
+{
+  "method": "LAVT",
+  "repo_dir": "/root/autodl-tmp/rislad_baselines/repos/LAVT",
+  "best_epoch": 19,
+  "best_val_metrics": {
+    "count": 1396,
+    "Prec@0.5": 36.25,
+    "Prec@0.6": 31.45,
+    "Prec@0.7": 27.08,
+    "Prec@0.8": 20.42,
+    "Prec@0.9": 10.74,
+    "mIoU": 34.83,
+    "oIoU": 46.0
+  },
+  "test_metrics": {
+    "overall": {
+      "count": 2763,
+      "Prec@0.5": 34.02,
+      "Prec@0.6": 28.99,
+      "Prec@0.7": 23.67,
+      "Prec@0.8": 18.31,
+      "Prec@0.9": 9.37,
+      "mIoU": 32.27,
+      "oIoU": 45.11
+    },
+    "fig9_small_lt_0p5pct": {
+      "count": 1932,
+      "Prec@0.5": 24.17,
+      "Prec@0.6": 19.2,
+      "Prec@0.7": 14.29,
+      "Prec@0.8": 9.89,
+      "Prec@0.9": 2.02,
+      "mIoU": 23.42,
+      "oIoU": 23.01
+    },
+    "fig9_larger_ge_0p5pct": {
+      "count": 831,
+      "Prec@0.5": 56.92,
+      "Prec@0.6": 51.74,
+      "Prec@0.7": 45.49,
+      "Prec@0.8": 37.91,
+      "Prec@0.9": 26.47,
+      "mIoU": 52.85,
+      "oIoU": 52.83
+    },
+    "scale_r_lt_0p1pct": {
+      "count": 185,
+      "Prec@0.5": 12.43,
+      "Prec@0.6": 10.81,
+      "Prec@0.7": 4.32,
+      "Prec@0.8": 2.16,
+      "Prec@0.9": 0.0,
+      "mIoU": 15.17,
+      "oIoU": 11.89
+    },
+    "scale_0p1_to_0p5pct": {
+      "count": 1747,
+      "Prec@0.5": 25.41,
+      "Prec@0.6": 20.09,
+      "Prec@0.7": 15.34,
+      "Prec@0.8": 10.7,
+      "Prec@0.9": 2.23,
+      "mIoU": 24.3,
+      "oIoU": 23.67
+    },
+    "scale_0p5_to_1p0pct": {
+      "count": 353,
+      "Prec@0.5": 47.03,
+      "Prec@0.6": 41.08,
+      "Prec@0.7": 34.84,
+      "Prec@0.8": 27.2,
+      "Prec@0.9": 17.28,
+      "mIoU": 43.44,
+      "oIoU": 38.51
+    },
+    "scale_r_ge_1p0pct": {
+      "count": 478,
+      "Prec@0.5": 64.23,
+      "Prec@0.6": 59.62,
+      "Prec@0.7": 53.35,
+      "Prec@0.8": 45.82,
+      "Prec@0.9": 33.26,
+      "mIoU": 59.8,
+      "oIoU": 56.44
+    },
+    "fig11_same_class_distractors": {
+      "count": 2297,
+      "Prec@0.5": 29.43,
+      "Prec@0.6": 24.38,
+      "Prec@0.7": 19.55,
+      "Prec@0.8": 15.02,
+      "Prec@0.9": 7.92,
+      "mIoU": 28.53,
+      "oIoU": 38.83
+    }
+  }
+}
