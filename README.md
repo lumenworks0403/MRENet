@@ -348,20 +348,6 @@ python -m unittest discover -s tests -v
 python tools/smoke_synthetic.py
 ```
 
-## Citation
-
-```bibtex
-@article{zhang2026mrenet,
-  title   = {Low-Altitude UAV Referring Image Segmentation via Multiscale
-             Contextual Pixel Enhancement and Referentially Guided
-             Ensemble Prediction},
-  author  = {Zhang, Shuo and Chen, Quanzhen and Li, Ming and Song, Mengyu and
-             Pan, Haoyu and Shi, Zhiyi and Wu, Edmond Q.},
-  journal = {Symmetry},
-  year    = {2026}
-}
-```
-
 ## Acknowledgements and License
 
 This project builds on [GroundingDINO](https://github.com/IDEA-Research/GroundingDINO), with Swin-T and BERT for visual and language encoding. Upstream copyright notices and licenses are retained in [third_party](third_party/README.md). Original project code is released under the [MIT License](LICENSE).
